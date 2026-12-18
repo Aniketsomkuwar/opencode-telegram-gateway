@@ -49,7 +49,7 @@ You need Node 20+, a running OpenCode service, and a bot token from [@BotFather]
 It runs on Windows, macOS and Linux. On macOS or Linux, the recommended install path is the [agent prompt](#install-with-an-ai-agent) below: it detects the OS and sets up the correct service (a `systemd --user` unit on Linux, a launchd agent on macOS).
 
 ```bash
-git clone https://github.com/Aniketsomkuwar/opencode-telegram-gateway
+git clone https://github.com/Remostarts/opencode-telegram-gateway
 cd opencode-telegram-gateway
 npm install
 npm run build
@@ -162,7 +162,7 @@ Secrets: `TELEGRAM_BOT_TOKEN`, `GATEWAY_PIN`, `GATEWAY_WEBHOOK_SECRET`. None of 
 
 ## Persistent memory
 
-The gateway carries prompts; it does not carry what the assistant knows. That lives in the brain, and the brain should outlive every project and every session. Pair the gateway with [opencode-brain](https://github.com/Aniketsomkuwar/opencode-brain): plain Markdown loaded through the `instructions` array in `opencode.json`, with `tools/remember.mjs` appending dated entries.
+The gateway carries prompts; it does not carry what the assistant knows. That lives in the brain, and the brain should outlive every project and every session. Pair the gateway with [opencode-brain](https://github.com/Remostarts/opencode-brain): plain Markdown loaded through the `instructions` array in `opencode.json`, with `tools/remember.mjs` appending dated entries.
 
 Point `rememberScript` at `opencode-brain/tools/remember.mjs` and `/remember <text>` from Telegram writes straight into the journal. `.js` and `.mjs` scripts are run with the current Node binary, so no PowerShell is needed.
 
@@ -226,3 +226,11 @@ Tests need Node 22.18+ for native TypeScript stripping. The runtime needs Node 2
 ## License
 
 MIT. See `LICENSE` and `SECURITY.md`.
+
+
+## Support & Contributing
+
+Maintained by **Remostarts** under the [MIT License](LICENSE).
+
+- **Issues & Feature Requests:** Open an issue in the [Remostarts/opencode-telegram-gateway](https://github.com/Remostarts/opencode-telegram-gateway/issues) repository.
+- **Contributions:** Pull requests are welcome. Please run `npm run typecheck` and `npm test` before submitting.
