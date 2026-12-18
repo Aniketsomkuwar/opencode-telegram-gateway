@@ -74,7 +74,7 @@ If that subcommand does not exist on this install, check that `~/.config/opencod
 ## Step 2: get the code and build
 
 ```bash
-git clone https://github.com/Aniketsomkuwar/opencode-telegram-gateway "<INSTALL_DIR>"
+git clone https://github.com/Remostarts/opencode-telegram-gateway "<INSTALL_DIR>"
 cd "<INSTALL_DIR>"
 npm install
 npm run build

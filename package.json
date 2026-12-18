@@ -4,10 +4,10 @@
   "description": "Control OpenCode sessions from Telegram over outbound long polling. No ports, no tunnels.",
   "type": "module",
   "license": "MIT",
-  "author": "Aniket Somkuwar",
+  "author": "Remostarts",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Aniketsomkuwar/opencode-telegram-gateway.git"
+    "url": "git+https://github.com/Remostarts/opencode-telegram-gateway.git"
   },
   "keywords": [
     "opencode",

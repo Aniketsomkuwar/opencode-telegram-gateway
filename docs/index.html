@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenCode Telegram Gateway — Your OpenCode sessions, in your pocket | Remostarts</title>
+  <meta name="description" content="Drive your OpenCode sessions from Telegram. Outbound only: no open ports, no tunnels, no reverse proxy. A dependency-free TypeScript service by Remostarts." />
+  <meta name="theme-color" content="#030a14" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="#top" aria-label="OpenCode Telegram Gateway home">
+          <img src="logo-white.svg" alt="Remostarts" />
+          <span class="brand-sep" aria-hidden="true"></span>
+          <span class="brand-name">Telegram Gateway</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#highlights">Highlights</a>
+          <a href="#commands">Commands</a>
+          <a href="#quickstart">Quick start</a>
+          <a href="#config">Configuration</a>
+        </nav>
+        <a class="nav-github" href="https://github.com/Remostarts/opencode-telegram-gateway" target="_blank" rel="noopener" aria-label="View OpenCode Telegram Gateway on GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="wrap">
+          <div class="hero-copy">
+            <div class="badge"><span class="badge-dot" aria-hidden="true"></span> OpenCode × Telegram</div>
+            <h1>Your OpenCode sessions,<br /><span class="text-brand">in your pocket.</span></h1>
+            <p class="hero-sub">
+              Drive your OpenCode sessions from Telegram. Outbound only — no open ports, no tunnels,
+              no reverse proxy. The same conversation as your TUI or desktop app, from your phone.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#quickstart">
+                Quick start
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a class="btn" href="#commands">Browse commands</a>
+            </div>
+            <div class="chips">
+              <span class="chip">MIT License</span>
+              <span class="chip">Node 20+</span>
+              <span class="chip">0 runtime deps</span>
+              <span class="chip">TypeScript strict</span>
+              <span class="chip">43 tests passing</span>
+            </div>
+          </div>
+
+          <!-- Architecture -->
+          <div class="arch reveal" aria-label="Architecture: Telegram connects to the gateway over outbound long polling, and the gateway talks to the local OpenCode service over HTTP with basic auth">
+            <div class="arch-node">
+              <span class="arch-kicker">Cloud</span>
+              <strong>Telegram</strong>
+              <span class="arch-desc">Your phone or desktop chat</span>
+            </div>
+            <div class="arch-link">
+              <span class="arch-line" aria-hidden="true"></span>
+              <span class="arch-label mono">long poll / send</span>
+              <span class="arch-arrow mono">outbound only</span>
+            </div>
+            <div class="arch-node is-mid">
+              <span class="arch-kicker">This repo</span>
+              <strong>Gateway</strong>
+              <span class="arch-desc">Queue · roles · redaction · audit</span>
+            </div>
+            <div class="arch-link">
+              <span class="arch-line" aria-hidden="true"></span>
+              <span class="arch-label mono">HTTP + Basic auth</span>
+              <span class="arch-arrow mono">127.0.0.1</span>
+            </div>
+            <div class="arch-node">
+              <span class="arch-kicker">Local</span>
+              <strong>OpenCode</strong>
+              <span class="arch-desc mono">127.0.0.1:45278</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Highlights -->
+      <section class="section" id="highlights">
+        <div class="wrap">
+          <div class="section-head center reveal">
+            <div class="badge">Highlights</div>
+            <h2>Built for remote control, <span class="text-brand">not exposure</span></h2>
+            <p>Nothing listens for inbound traffic. The gateway dials out to Telegram and to your local OpenCode service — that is the whole point.</p>
+          </div>
+
+          <div class="feature-grid" id="featureGrid"></div>
+        </div>
+      </section>
+
+      <!-- Commands -->
+      <section class="section" id="commands">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div class="badge">Commands</div>
+            <h2>Everything from chat, <span class="text-brand">nothing hidden</span></h2>
+            <p>Send plain text to prompt the current session, or use slash commands for sessions, queue, ops and automation.</p>
+          </div>
+
+          <div class="cmd-tabs reveal" role="tablist" aria-label="Command groups" id="cmdTabs"></div>
+          <div class="cmd-panel reveal" id="cmdPanel" role="tabpanel"></div>
+          <p class="cmd-note">
+            Roles: <code>viewer</code> reads, <code>operator</code> prompts and approves once, <code>owner</code> does everything.
+            The first id in <code>allowedUserIds</code> is the owner unless <code>ownerUserIds</code> says otherwise.
+          </p>
+        </div>
+      </section>
+
+      <!-- Quick start -->
+      <section class="section" id="quickstart">
+        <div class="wrap quick-grid">
+          <div class="reveal">
+            <div class="badge">Quick start</div>
+            <h2 class="quick-title">Running in <span class="text-brand">five commands</span></h2>
+            <ul class="req-list">
+              <li><span class="req-ico" aria-hidden="true">1</span><div><strong>Node 20+</strong> on the machine hosting OpenCode.</div></li>
+              <li><span class="req-ico" aria-hidden="true">2</span><div>A <strong>running OpenCode service</strong> (local, usually on <code>127.0.0.1:45278</code>).</div></li>
+              <li><span class="req-ico" aria-hidden="true">3</span><div>A <strong>bot token</strong> from <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a>.</div></li>
+            </ul>
+            <p class="fine-print">
+              Runs on Windows, macOS and Linux. Prefer an agent to do it for you? Paste
+              <code>prompt.md</code> into Claude Code, Codex, Cursor, Gemini CLI or Aider — it detects the OS,
+              validates the token, proves the round trip and registers the right service.
+            </p>
+            <div class="agent-note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3"/><path d="M12 18v3"/><path d="M3 12h3"/><path d="M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
+              <span>The agent prompt forbids printing your token and opening an inbound port.</span>
+            </div>
+          </div>
+
+          <div class="reveal code-stack">
+            <div class="code">
+              <div class="code-head">
+                <span>bash · first run</span>
+                <button class="copy-btn" type="button" data-copy="install">Copy</button>
+              </div>
+              <pre id="code-install">git clone https://github.com/Remostarts/opencode-telegram-gateway
+cd opencode-telegram-gateway
+npm install
+npm run build
+
+npm run setup      <span class="c"># wizard: validates the token with getMe and writes config.json</span>
+npm run doctor     <span class="c"># checks Node, config, token, OpenCode, file permissions, bind address</span>
+npm start          <span class="c"># foreground run</span></pre>
+            </div>
+
+            <div class="code">
+              <div class="code-head">
+                <span>bash · run as a service</span>
+                <button class="copy-btn" type="button" data-copy="service">Copy</button>
+              </div>
+              <pre id="code-service">node dist/index.js install     <span class="c"># logon task (Windows), systemd user unit (Linux), launchd (macOS)</span>
+node dist/index.js start
+node dist/index.js status</pre>
+            </div>
+
+            <p class="fine-print">
+              Send <code>/start</code> to your bot from an allowlisted account. Config lives in
+              <code>~/opencode-telegram</code>; set <code>GATEWAY_HOME</code> or <code>--home</code> to move it.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Config -->
+      <section class="section" id="config">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div class="badge">Configuration</div>
+            <h2>One file, <span class="text-brand">sensible defaults</span></h2>
+            <p><code>config.json</code> in <code>~/opencode-telegram</code>. Secrets come from the environment — never written to the repository.</p>
+          </div>
+
+          <div class="config-wrap reveal">
+            <table class="config-table">
+              <thead>
+                <tr><th scope="col">Key</th><th scope="col">Default</th><th scope="col">Purpose</th></tr>
+              </thead>
+              <tbody id="configBody"></tbody>
+            </table>
+          </div>
+          <p class="secret-note">
+            Environment secrets: <code>TELEGRAM_BOT_TOKEN</code>, <code>GATEWAY_PIN</code>, <code>GATEWAY_WEBHOOK_SECRET</code>.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <img src="logo-white.svg" alt="Remostarts" />
+            <p>Remostart · Software · AI · Talent · Growth</p>
+          </div>
+          <div class="footer-links">
+            <a href="https://github.com/Remostarts/opencode-telegram-gateway" target="_blank" rel="noopener">GitHub repository</a>
+            <a href="https://github.com/Remostarts/opencode-brain" target="_blank" rel="noopener">OpenCode Brain</a>
+            <a href="https://www.remostart.app" target="_blank" rel="noopener">remostart.app</a>
+            <a href="#top">Back to top</a>
+          </div>
+        </div>
+        <div class="footer-base">
+          <span>© <span id="year"></span> Remostarts. MIT License.</span>
+          <span>OpenCode Telegram Gateway — outbound-only remote control for your sessions.</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
